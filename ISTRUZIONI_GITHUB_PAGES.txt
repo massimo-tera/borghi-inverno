@@ -1,0 +1,63 @@
+BORGHI D’INVERNO — GUIDA PASSO PASSO ALLA PUBBLICAZIONE SU GITHUB PAGES
+
+Obiettivo: usare la guida come web app sul tuo iPhone, con pulsanti Waze per ogni tappa.
+
+1. PREPARA IL PACCHETTO (meglio da computer)
+   - Estrai il file ZIP ricevuto da Copilot.
+   - Cerca questi file: index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png.
+   - Decomprimere è importante: NON caricare soltanto il file ZIP su GitHub.
+
+2. CREA IL REPOSITORY
+   - Apri https://github.com ed effettua l'accesso (oppure crea un account).
+   - Dal menu + scegli New repository.
+   - Repository name: borghi-inverno (oppure un nome differente).
+   - Visibility: Public per GitHub Free; non inserire dati personali o riservati.
+   - Fai clic su Create repository.
+
+3. CARICA I FILE DELLA WEB APP
+   - Nel repository scegli Add file > Upload files.
+   - Seleziona index.html, manifest.webmanifest, sw.js, icon-192.png, icon-512.png, README.txt e questa guida.
+   - Devono stare nella RADICE del repository, NON in una sottocartella.
+   - Conferma con Commit changes (sulla branch main).
+
+4. ATTIVA GITHUB PAGES
+   - Apri Settings nel repository, poi Pages nel menu laterale.
+   - In Build and deployment, Source: Deploy from a branch.
+   - Branch: main; Folder: /(root); poi Save.
+   - Attendi il completamento della pubblicazione e torna in Settings > Pages.
+   - Usa il collegamento “Visit site” o l'URL HTTPS mostrato da GitHub.
+   - Per un repository chiamato borghi-inverno, l'indirizzo normalmente segue
+     https://TUO-UTENTE.github.io/borghi-inverno/  (sostituisci TUO-UTENTE).
+   - Se la pagina mostra 404, attendi la conclusione della distribuzione, verifica il nome index.html e le impostazioni Pages.
+
+5. INSTALLA SULL'IPHONE
+   - Apri l'indirizzo HTTPS pubblicato in Safari, NON dall'anteprima dell'app File.
+   - Tocca Condividi > Aggiungi alla schermata Home.
+   - Se proposto, attiva “Apri come app web”, quindi tocca Aggiungi.
+   - Tocca l'icona Borghi d'inverno nella schermata Home.
+
+6. PROVA I COLLEGAMENTI WAZE
+   - Installa/aggiorna Waze sull'iPhone.
+   - Con connessione Internet, scegli il giorno 27 dicembre e “Apri Waze” su Prato delle Macinaie.
+   - Il collegamento usa https://www.waze.com/ul?q=...&navigate=yes.
+   - Se Waze non si apre: prova prima il medesimo collegamento nella pagina aperta direttamente in Safari; verifica che Waze sia installato; come alternativa usa “Copia destinazione” e incollala in Waze.
+   - Controlla la destinazione prima della partenza: il nome cercato potrebbe identificare più risultati.
+
+7. USO OFFLINE E AGGIORNAMENTI
+   - Apri la web app almeno una volta online: il service worker memorizza i file essenziali.
+   - L'itinerario può essere consultato offline; Waze e informazioni sul traffico richiedono connessione.
+   - Per aggiornare contenuti, sostituisci index.html nel repository e conferma un nuovo commit.
+   - Se l'app installata mostra una versione vecchia, riaprila online e ricarica; per modifiche frequenti può essere necessario aggiornare il nome CACHE in sw.js.
+
+8. RISOLUZIONE DEI PROBLEMI
+   - 404: verifica Index in radice, branch main, folder /(root) e stato Pages.
+   - Nessuna icona o installazione: apri l'URL HTTPS pubblicato, non il file .html scaricato.
+   - Waze non si avvia: alcuni contesti iOS trattano i link esterni diversamente. Testa Safari e il pulsante di copia come fallback.
+   - Checklist non ricorda le spunte: evita la navigazione privata e non cancellare i dati del sito da Safari.
+   - Non caricare password, indirizzi personali o altri dati riservati: il sito GitHub Pages pubblico è accessibile via Internet.
+
+Fonti ufficiali:
+- GitHub Pages: https://docs.github.com/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+- Caricamento file GitHub: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+- Apple web app: https://support.apple.com/it-it/guide/iphone/iphea86e5236/ios
+- Waze Deep Links: https://developers.google.com/waze/deeplinks/
